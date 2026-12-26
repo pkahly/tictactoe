@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY_BOARD, emptyCells, isTerminal, play, turn, winner } from '../src/game.js';
+import { EMPTY_BOARD, emptyCells, isTerminal, play, turn, winner, winningLine } from '../src/game.js';
 
 test('X moves first and turns alternate', () => {
   assert.equal(turn(EMPTY_BOARD), 'X');
@@ -39,4 +39,9 @@ test('isTerminal is true for wins and full boards only', () => {
   assert.equal(isTerminal('XXXOO....'), true);
   assert.equal(isTerminal('XOXXOOOXX'), true);
   assert.equal(isTerminal('XX.OO....'), false);
+});
+
+test('winningLine returns the winning cells', () => {
+  assert.deepEqual(winningLine('XOO.X...X'), [0, 4, 8]);
+  assert.equal(winningLine(EMPTY_BOARD), null);
 });

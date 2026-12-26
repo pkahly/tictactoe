@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Unbeatable Tic-Tac-Toe</title>
+  <meta name="description" content="Tic-tac-toe against a computer that never loses.">
+  <meta name="theme-color" content="#f3f1ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14212b" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-title" content="Tic-Tac-Toe">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg hidden>
+    <symbol id="mark-X" viewBox="0 0 100 100"><path d="M24 24 76 76M76 24 24 76"/></symbol>
+    <symbol id="mark-O" viewBox="0 0 100 100"><circle cx="50" cy="50" r="28"/></symbol>
+  </svg>
+
+  <main>
+    <h1>Unbeatable Tic-Tac-Toe</h1>
+    <p id="load-error" role="alert" hidden>The game couldn't load. Check your connection and reload the page.</p>
+    <noscript>This game needs JavaScript.</noscript>
+
+    <section id="start" hidden>
+      <h2>Pick your mark</h2>
+      <div class="picks">
+        <button data-pick="X" aria-label="Play as X"><svg class="mark mark-X" aria-hidden="true"><use href="#mark-X"/></svg></button>
+        <button data-pick="O" aria-label="Play as O"><svg class="mark mark-O" aria-hidden="true"><use href="#mark-O"/></svg></button>
+      </div>
+      <p>You go first, then you and the computer take turns starting.</p>
+    </section>
+
+    <section id="game" hidden>
+      <p id="status" role="status"></p>
+      <div id="board" role="group" aria-label="Board"></div>
+      <button id="next">Next game<small id="next-first"></small></button>
+      <dl>
+        <div><dt>You</dt><dd id="score-win"></dd></div>
+        <div><dt>Draws</dt><dd id="score-draw"></dd></div>
+        <div><dt>Computer</dt><dd id="score-loss"></dd></div>
+      </dl>
+      <button id="restart" class="quiet">Start over</button>
+    </section>
+
+    <button id="install" class="quiet" hidden>Install app</button>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

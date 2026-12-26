@@ -12,10 +12,13 @@ export const emptyCells = (board) =>
 
 export const turn = (board) => (emptyCells(board).length % 2 ? 'X' : 'O');
 
+export const winningLine = (board) =>
+  LINES.find(([a, b, c]) =>
+    board[a] !== '.' && board[a] === board[b] && board[a] === board[c]) ?? null;
+
 export function winner(board) {
-  const line = LINES.find(([a, b, c]) =>
-    board[a] !== '.' && board[a] === board[b] && board[a] === board[c]);
-  return line ? board[line[0]] : null;
+  const line = winningLine(board);
+  return line && board[line[0]];
 }
 
 export const isTerminal = (board) => winner(board) !== null || !board.includes('.');
