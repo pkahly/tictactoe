@@ -24,20 +24,22 @@
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 
+/* The page measures the root element, because dynamic viewport units can include Android's navigation bar. */
+html { height: 100%; container-type: size; background: var(--bg); }
+
 body {
-  min-height: 100dvh;
+  min-height: 100%;
   display: grid;
   place-items: center;
   padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
     max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
-  background: var(--bg);
   color: var(--ink);
   font: 1rem/1.4 system-ui, sans-serif;
 }
 
 main, section { display: grid; justify-items: center; gap: 1rem; text-align: center; }
 main { width: 100%; }
-section { width: min(100%, 25rem, 58dvh); min-width: min(100%, 15rem); }
+section { width: min(100%, 25rem, 58cqh); min-width: min(100%, 15rem); }
 
 h1 { font-size: 1.05rem; font-weight: 600; color: var(--muted); }
 h2, #status { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
@@ -110,7 +112,7 @@ dd { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
   #start { width: auto; }
   #game {
     width: min(100%, 42rem);
-    grid-template-columns: calc(100dvh - 4.5rem) 1fr;
+    grid-template-columns: calc(100cqh - 4.5rem) 1fr;
     gap: 0.25rem 2rem;
     align-content: center;
   }

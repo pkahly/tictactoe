@@ -11,7 +11,13 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=c432725cfc">
+  <script type="importmap">
+    { "imports": {
+      "./src/game.js": "./src/game.js?v=c432725cfc",
+      "./src/session.js": "./src/session.js?v=c432725cfc"
+    } }
+  </script>
 </head>
 <body>
   <svg hidden>
@@ -47,6 +53,6 @@
 
     <button id="install" class="quiet" hidden>Install app</button>
   </main>
-  <script type="module" src="src/app.js"></script>
+  <script type="module" src="src/app.js?v=c432725cfc"></script>
 </body>
 </html>

@@ -4,6 +4,11 @@
   "type": "module",
   "scripts": {
     "generate": "node scripts/generate-tree.js",
+    "stamp": "stamp-game",
     "test": "node --test"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "web-game-kit": "github:pkahly/web-game-kit"
   }
 }
