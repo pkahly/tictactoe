@@ -1,3 +1,4 @@
+import { keepUpdated } from '../offline.js';
 import { isTerminal, winningLine } from './game.js';
 import {
   cellMark, computerCell, isPlayerTurn, move, newSession, nextGame, outcome, parseSession,
@@ -93,9 +94,6 @@ function update(next) {
 }
 
 function setUpInstall() {
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(console.error);
-  }
   const button = $('install');
   let prompt;
   window.addEventListener('beforeinstallprompt', (event) => {
@@ -131,3 +129,4 @@ $('next').addEventListener('click', () => {
 $('restart').addEventListener('click', () => update(null));
 
 update(parseSession(storage.load(), tree));
+keepUpdated();
