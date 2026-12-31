@@ -8,20 +8,33 @@ const UPDATED = `updated ${new URL('./', import.meta.url).pathname}`;
 /** While developing, changes must show at once, so nothing is saved. Tests ask for it with `?offline`. */
 const isSupported = 'serviceWorker' in navigator && (location.protocol === 'https:' || params.has('offline'));
 
+/** Forgets a game that was saved to try it, which would hide changes and other games at the same address. */
+async function forget() {
+  const registration = await navigator.serviceWorker?.getRegistration();
+  if (!registration) return;
+  await registration.unregister();
+  if (navigator.serviceWorker.controller) location.reload();
+}
+
 /**
  * Saves the game, looks for new versions when it starts and when the player returns to it, and loads them
  * when `canReload()` is true, no dialog is open and the player has not touched the page in the meantime.
  * Returns a function to call at other moments when a reload does not interrupt the player.
  */
 export function keepUpdated({ canReload = () => true } = {}) {
-  if (!isSupported) return () => {};
+  if (!isSupported) {
+    forget();
+    return () => {};
+  }
   const workers = navigator.serviceWorker;
   let registration = null;
   /** Whether the player did something since the last good moment for a reload. */
   let isTouched = false;
-  /** Whether another tab has already switched to a new version. */
+  /** Whether a new version has taken over since the page was loaded. */
   let isOutdated = false;
   let isReloading = false;
+  /** Whether a version was already in use, so that the next one to take over is new. */
+  let hadController = Boolean(workers.controller);
 
   function reload() {
     isReloading = true;
@@ -35,9 +48,9 @@ export function keepUpdated({ canReload = () => true } = {}) {
     const waiting = registration?.active && registration.waiting;
     if (isReloading || !(waiting || isOutdated)) return;
     if (isTouched || document.hidden || document.querySelector('dialog[open]') || !canReload()) return;
-    if (!waiting) return reload();
-    isReloading = true;
-    waiting.addEventListener('statechange', () => { if (waiting.state === 'activated') reload(); });
+    if (isOutdated) return reload();
+    hadController = true;
+    // Once it has taken over, `controllerchange` calls this again, as the player may have started to play.
     waiting.postMessage('activate');
   }
 
@@ -67,7 +80,6 @@ export function keepUpdated({ canReload = () => true } = {}) {
 
   for (const event of ['pointerdown', 'keydown']) addEventListener(event, () => { isTouched = true; }, { capture: true });
   document.addEventListener('visibilitychange', lookForUpdate);
-  let hadController = Boolean(workers.controller);
   workers.addEventListener('controllerchange', () => {
     if (hadController) isOutdated = true;
     hadController = true;
