@@ -20,6 +20,7 @@ async function forget() {
  * Saves the game, looks for new versions when it starts and when the player returns to it, and loads them
  * when `canReload()` is true, no dialog is open and the player has not touched the page in the meantime.
  * Returns a function to call at other moments when a reload does not interrupt the player.
+ * @param {{ canReload?: () => boolean }} [options]
  */
 export function keepUpdated({ canReload = () => true } = {}) {
   if (!isSupported) {
