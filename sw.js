@@ -4,7 +4,7 @@
  */
 const GAME = "tictactoe";
 /** The hash of each file. */
-const FILES = {"data/minimax.json":"O8/Cpal/Xr0rVkKlZyHw82LV0cYdJ5oliZQAFzs3wbc=","icons/apple-touch-icon.png":"S3LGTBXtPJYu200WSKPeaUIUlANXYXJ036jy6cF0N68=","icons/icon-192.png":"NFNf0JyrwAB8AVefru7w3bGTDWoTLA3SwvG0exhT9nY=","icons/icon-512.png":"qoefmlyMeUJHAoGzd09kalVb0Y1Z0RHc9SnrF4Hatfs=","index.html":"JMI3Z1P/I8TETKHW5D/Op//Zd21GNALI2mPtrop/BfM=","manifest.webmanifest":"dQja33hc6sp6SZK++MbRJUxxVOz2OOLNRMu+7+JwYVY=","offline.js":"acF2cKtfEZgrI/VKXlPFXuWxqIKy+bw8M2xFMXdenPY=","src/app.js":"OzYwQ3TPuFgPeSw9hKRDVFwQNPsdzsYzkgHjDGg/qgo=","src/game.js":"muHZnH7mo6fkMQkB0ailIz9U4lixg7ma4xT4jbMyK08=","src/session.js":"SQvuJ/1D+6HJZ2IFYkBsWSiXhZ4Xb2CoCOk07W22jFI=","style.css":"04D/dL1CTHU8dxPWg6EE9FmfSRcoZe3yUr9nNnySJ0Y="};
+const FILES = {"data/minimax.json":"O8/Cpal/Xr0rVkKlZyHw82LV0cYdJ5oliZQAFzs3wbc=","icons/apple-touch-icon.png":"S3LGTBXtPJYu200WSKPeaUIUlANXYXJ036jy6cF0N68=","icons/icon-192.png":"NFNf0JyrwAB8AVefru7w3bGTDWoTLA3SwvG0exhT9nY=","icons/icon-512.png":"qoefmlyMeUJHAoGzd09kalVb0Y1Z0RHc9SnrF4Hatfs=","index.html":"1FWh9LWPiDUtD75TTragI0A5z9/JCcCXNqaNgTD0708=","manifest.webmanifest":"dQja33hc6sp6SZK++MbRJUxxVOz2OOLNRMu+7+JwYVY=","offline.js":"IbLjr7dYrvHvJiefXiweaKzDfKCpCAHAZa09mK9vzu8=","src/app.js":"NA+PAZ8o8Z8vGhzgGw5qQKwFypto8mrSvZLuBs67sSU=","src/game.js":"muHZnH7mo6fkMQkB0ailIz9U4lixg7ma4xT4jbMyK08=","src/session.js":"5EPhZWW+SScHhmySGBS5fT+srNYyWtt0pg+XB+g11FE=","style.css":"04D/dL1CTHU8dxPWg6EE9FmfSRcoZe3yUr9nNnySJ0Y="};
 
 const base = new URL('./', location.href);
 /** Returns the URL of a file. Its name can have characters that are special in URLs. */

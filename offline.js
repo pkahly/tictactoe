@@ -28,6 +28,7 @@ export function keepUpdated({ canReload = () => true } = {}) {
     return () => {};
   }
   const workers = navigator.serviceWorker;
+  /** @type {ServiceWorkerRegistration | null} */
   let registration = null;
   /** Whether the player did something since the last good moment for a reload. */
   let isTouched = false;
@@ -52,7 +53,7 @@ export function keepUpdated({ canReload = () => true } = {}) {
     if (isOutdated) return reload();
     hadController = true;
     // Once it has taken over, `controllerchange` calls this again, as the player may have started to play.
-    waiting.postMessage('activate');
+    waiting?.postMessage('activate');
   }
 
   function lookForUpdate() {
@@ -74,7 +75,7 @@ export function keepUpdated({ canReload = () => true } = {}) {
     }
     const follow = (worker) => worker?.addEventListener('statechange', update);
     follow(registration.installing);
-    registration.addEventListener('updatefound', () => follow(registration.installing));
+    registration.addEventListener('updatefound', () => follow(registration?.installing));
     update();
     if (!isReloading) registration.update().catch(() => {});
   }

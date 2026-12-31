@@ -1,5 +1,7 @@
 import { EMPTY_BOARD, isTerminal, play, turn, winner } from './game.js';
 
+/** @typedef {ReturnType<typeof newSession>} Session */
+
 // On the board, 'X' is whoever moved first; `mark` is what the player sees as theirs.
 export const newSession = (mark) => ({
   mark,

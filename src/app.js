@@ -12,6 +12,7 @@ const SVG = 'http://www.w3.org/2000/svg';
 const $ = (id) => document.getElementById(id);
 const board = $('board');
 
+/** @type {import('./session.js').Session | null} */
 let session = null;
 let computerTimer;
 
@@ -42,7 +43,7 @@ const cells = Array.from({ length: 9 }, (_, cell) => {
   const button = document.createElement('button');
   button.className = 'cell';
   button.addEventListener('click', () => {
-    if (!isTerminal(session.board) && isPlayerTurn(session) && !cellMark(session, cell)) {
+    if (session && !isTerminal(session.board) && isPlayerTurn(session) && !cellMark(session, cell)) {
       update(move(session, cell));
     }
   });
